@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAF尺度評価ツール（厳しめ）</title>
+
+<style>
+body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#f5f7fa;
+    margin:0;
+    padding:20px;
+    color:#222;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:#fff;
+    padding:24px;
+    border-radius:16px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+p{
+    text-align:center;
+    color:#666;
+}
+
+.section{
+    margin-top:28px;
+}
+
+h2{
+    font-size:18px;
+    border-bottom:1px solid #ddd;
+    padding-bottom:6px;
+}
+
+label{
+    display:block;
+    margin-top:16px;
+    margin-bottom:6px;
+    font-weight:600;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    background:#fff;
+}
+
+button{
+    width:100%;
+    margin-top:28px;
+    padding:16px;
+    font-size:18px;
+    font-weight:bold;
+    border:none;
+    border-radius:12px;
+    background:#007aff;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.result{
+    margin-top:28px;
+    background:#eef6ff;
+    padding:18px;
+    border-radius:12px;
+    line-height:1.7;
+    font-size:18px;
+}
+
+.note{
+    margin-top:14px;
+    font-size:14px;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>GAF尺度評価ツール</h1>
+<p>精神科訪問看護向け（厳しめ評価）</p>
+
+<div class="section">
+<h2>① 基本項目</h2>
+
+<label>就労状況</label>
+<select id="work">
+<option value="0">就労継続可能</option>
+<option value="10">不安定就労</option>
+<option value="15">就労困難</option>
+<option value="20">無職・生活保護</option>
+</select>
+
+<label>対人関係</label>
+<select id="social">
+<option value="0">良好</option>
+<option value="8">やや問題あり</option>
+<option value="15">孤立傾向・協調性低い</option>
+<option value="22">攻撃的・トラブル多い</option>
+</select>
+</div>
+
+<div class="section">
+<h2>② 服薬管理</h2>
+
+<label>服薬状況</label>
+<select id="med">
+<option value="0">自己管理可能</option>
+<option value="8">声かけで可能</option>
+<option value="15">訪問時のみ可能</option>
+<option value="22">服薬できていない</option>
+</select>
+</div>
+
+<div class="section">
+<h2>③ 住環境</h2>
+
+<label>住環境</label>
+<select id="home">
+<option value="0">清潔保持</option>
+<option value="8">やや散乱</option>
+<option value="15">清掃困難</option>
+<option value="22">ゴミ屋敷</option>
+<option value="28">害虫・悪臭あり</option>
+</select>
+</div>
+
+<div class="section">
+<h2>④ 精神症状</h2>
+
+<label>精神状態</label>
+<select id="mental">
+<option value="0">安定</option>
+<option value="10">抑うつ・不安</option>
+<option value="15">易怒性・こだわり</option>
+<option value="22">妄想・幻覚</option>
+<option value="28">希死念慮・著明不安定</option>
+</select>
+</div>
+
+<button onclick="calcScore()">GAFを計算する</button>
+
+<div class="result" id="result">
+ここに結果が表示されます
+</div>
+
+<div class="note">
+生活機能・服薬管理・住環境を重視した厳しめ設定です。
+</div>
+
+</div>
+
+<script>
+function calcScore(){
+
+let score = 100;
+
+score -= Number(document.getElementById("work").value);
+score -= Number(document.getElementById("social").value);
+score -= Number(document.getElementById("med").value);
+score -= Number(document.getElementById("home").value);
+score -= Number(document.getElementById("mental").value);
+
+if(score < 1){
+    score = 1;
+}
+
+let level = "";
+
+if(score >= 91){
+    level = "問題ほぼなし";
+}else if(score >= 71){
+    level = "軽度障害";
+}else if(score >= 51){
+    level = "中等度障害";
+}else if(score >= 41){
+    level = "深刻な社会機能障害";
+}else if(score >= 31){
+    level = "著しい機能障害";
+}else{
+    level = "重度・継続支援必要";
+}
+
+document.getElementById("result").innerHTML =
+"<strong>推定GAFスコア：</strong> " + score +
+"<br><strong>評価：</strong> " + level;
+
+}
+</script>
+
+</body>
+</html>
